@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Forever 💖</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+}
+
+/* Galaxy Background */
+body {
+    background: url("galaxy.png") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* Glass Container */
+.container {
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(12px);
+    padding: 40px;
+    border-radius: 25px;
+    width: 85%;
+    max-width: 750px;
+    margin: auto;
+    box-shadow: 0 0 40px rgba(255,105,180,0.6);
+}
+
+/* Profile Image */
+.profile {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    border: 4px solid white;
+    object-fit: cover;
+    box-shadow: 0 0 40px hotpink;
+}
+
+/* Clear Text */
+h1 {
+    font-size: 36px;
+    margin-top: 20px;
+    text-shadow: 0 0 25px black;
+}
+
+.highlight {
+    font-size: 28px;
+    color: hotpink;
+    text-shadow: 0 0 20px black;
+}
+
+.love-message {
+    font-size: 20px;
+    margin-top: 15px;
+    text-shadow: 0 0 15px black;
+}
+
+/* Buttons */
+button {
+    margin: 20px;
+    padding: 14px 35px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yes-btn {
+    background: hotpink;
+    color: white;
+}
+
+.yes-btn:hover {
+    background: deeppink;
+    transform: scale(1.1);
+}
+
+.no-btn {
+    background: white;
+    color: hotpink;
+    position: absolute;
+}
+
+/* Falling Hearts */
+.fall {
+    position: fixed;
+    top: -60px;
+    font-size: 24px;
+    animation: fall 6s linear forwards;
+}
+
+@keyframes fall {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(110vh); opacity: 0; }
+}
+
+/* Proposal Modal */
+#proposalModal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 800px;
+    background: rgba(0,0,0,0.95);
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 0 60px hotpink;
+    text-align: left;
+    z-index: 10;
+}
+
+#proposalText {
+    font-size: 18px;
+    line-height: 1.7;
+    min-height: 220px;
+}
+
+.close-btn {
+    margin-top: 20px;
+    background: hotpink;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="shyam.jpg" class="profile">
+
+    <h1>Out of 8 billion people…</h1>
+
+    <div class="highlight">I found you 💞</div>
+
+    <div class="love-message">
+        My universe changed the day you came into my life
+          you are my universe my everything bujji  💫
+    </div>
+
+    <button class="yes-btn" onclick="startProposal()">Will You Be My Forever Valentine? 💍</button>
+    <button class="no-btn" id="noBtn">No 😏</button>
+
+</div>
+
+<!-- Proposal Modal -->
+<div id="proposalModal">
+    <h2 style="color:hotpink;">To my valentine 💖</h2>
+    <div id="proposalText"></div>
+    <button class="close-btn" onclick="closeProposal()">💖</button>
+</div>
+
+<script>
+
+/* Falling hearts from TOP */
+setInterval(() => {
+    let el = document.createElement("div");
+    el.className = "fall";
+    el.innerHTML = Math.random() > 0.5 ? "💖" : "💋";
+    el.style.left = Math.random() * window.innerWidth + "px";
+    document.body.appendChild(el);
+
+    setTimeout(() => el.remove(), 6000);
+}, 400);
+
+/* Funny runaway NO button */
+let noBtn = document.getElementById("noBtn");
+noBtn.addEventListener("mouseover", function() {
+    noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+});
+
+/* Proposal Message */
+let proposalMessage = `
+
+bujjibabyy,
+ 
+This is the reply for ur message babyy
+i'm truly sorry babyy for constantly hurting u ra i really never meant to hurt u and the reason is I only have you... the one I can fight with, get upset with, get angry and love so soo deeply.But trust me raa my intention is always to love u in every possible way I can..I accept the fact that i'm a little short temper when it comes to other girls little jealous ig not little but at that time i feel like i'm loosing u i get sad i feel all alone i'll be facing from multiple emotions at a time that is the reason i react like that and hurt u babyy i'm sensitive i'm not so strong to handle things this is y i always give up on u but u always find a way to talk and try to fix the things bujji u never give up on me and i want u to continue this love on me till the end bujji babyy.
+You became my peace in chaos,
+my happiness in sadness,
+and my biggest blessing.
+I don’t just want today.
+I don’t just want today.
+I don’t just want 4 years
+I want forever.
+In every universe.
+In every lifetime.
+I want every sunrise and every sunset with you.
+I choose you.
+And I will keep choosing you
+and i love you so soo much ra
+So here I am asking you
+Will you choose me again and again babyy
+       
+Will you be mine forever and ever and everrrr? 💍✨
+`;
+
+/* Typing Effect */
+function startProposal() {
+    document.getElementById("proposalModal").style.display = "block";
+
+    let i = 0;
+    let speed = 35;
+    let textDiv = document.getElementById("proposalText");
+    textDiv.innerHTML = "";
+
+    function typeWriter() {
+        if (i < proposalMessage.length) {
+            textDiv.innerHTML += proposalMessage.charAt(i);
+            i++;
+            setTimeout(typeWriter, speed);
+        }
+    }
+
+    typeWriter();
+}
+
+function closeProposal() {
+    document.getElementById("proposalModal").style.display = "none";
+}
+
+</script>
+
+</body>
+</html>
